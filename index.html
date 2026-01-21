@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Daily Task Manager</h1>
+            <div class="date-display" id="currentDate"></div>
+            <button class="export-btn" onclick="exportTasks()">Export Today's Tasks</button>
+        </header>
+
+        <div class="buckets-container">
+            <!-- Bucket 1: I Must Decide -->
+            <div class="bucket bucket-strategic">
+                <div class="bucket-header">
+                    <h2>🎯 I Must Decide</h2>
+                    <span class="bucket-count" id="count-strategic">0</span>
+                </div>
+                <p class="bucket-description">Strategic decisions only you can make</p>
+
+                <div class="add-task-form">
+                    <input type="text" id="input-strategic" placeholder="Add strategic task..." />
+                    <button onclick="addTask('strategic')">Add</button>
+                </div>
+
+                <div class="task-list" id="list-strategic"></div>
+            </div>
+
+            <!-- Bucket 2: Team Decides + Tells Me -->
+            <div class="bucket bucket-delegated">
+                <div class="bucket-header">
+                    <h2>👥 Team Decides + Tells Me</h2>
+                    <span class="bucket-count" id="count-delegated">0</span>
+                </div>
+                <p class="bucket-description">Delegate with Friday update</p>
+
+                <div class="add-task-form">
+                    <input type="text" id="input-delegated" placeholder="Add task to delegate..." />
+                    <select id="team-delegated">
+                        <option value="">Assign to...</option>
+                        <option value="Aslyn">Aslyn</option>
+                        <option value="Amely">Amely</option>
+                        <option value="Kam">Kam</option>
+                        <option value="Yu">Yu</option>
+                        <option value="Yirou">Yirou</option>
+                        <option value="Yana">Yana</option>
+                        <option value="Alya">Alya</option>
+                    </select>
+                    <button onclick="addTask('delegated')">Add</button>
+                </div>
+
+                <div class="task-list" id="list-delegated"></div>
+            </div>
+
+            <!-- Bucket 3: Team Just Does -->
+            <div class="bucket bucket-autonomous">
+                <div class="bucket-header">
+                    <h2>✅ Team Just Does</h2>
+                    <span class="bucket-count" id="count-autonomous">0</span>
+                </div>
+                <p class="bucket-description">Full autonomy - no check-in needed</p>
+
+                <div class="add-task-form">
+                    <input type="text" id="input-autonomous" placeholder="Add autonomous task..." />
+                    <select id="team-autonomous">
+                        <option value="">Assign to...</option>
+                        <option value="Aslyn">Aslyn</option>
+                        <option value="Amely">Amely</option>
+                        <option value="Kam">Kam</option>
+                        <option value="Yu">Yu</option>
+                        <option value="Yirou">Yirou</option>
+                        <option value="Yana">Yana</option>
+                        <option value="Alya">Alya</option>
+                    </select>
+                    <button onclick="addTask('autonomous')">Add</button>
+                </div>
+
+                <div class="task-list" id="list-autonomous"></div>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h3>Quick Stats</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-tasks">0</div>
+                    <div class="stat-label">Total Tasks Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="your-tasks">0</div>
+                    <div class="stat-label">Your Decisions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="delegated-tasks">0</div>
+                    <div class="stat-label">Delegated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completed-tasks">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
